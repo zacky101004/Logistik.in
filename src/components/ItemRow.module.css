@@ -1,0 +1,104 @@
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.2s, opacity 0.3s;
+}
+.row:last-child { border-bottom: none; }
+.row.done { opacity: 0.5; }
+
+/* Checkbox */
+.checkWrap {
+  flex-shrink: 0;
+  margin-top: 2px;
+  cursor: pointer;
+  display: block;
+}
+.check { display: none; }
+.checkBox {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 2px solid var(--border);
+  background: var(--bg-input);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  flex-shrink: 0;
+}
+.check:checked + .checkBox {
+  background: linear-gradient(135deg, var(--accent), #a78bfa);
+  border-color: transparent;
+  transform: scale(1.05);
+}
+.tick {
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* Body */
+.body { flex: 1; min-width: 0; }
+.name {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color 0.2s;
+}
+.done .name {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+.meta { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+
+.qty {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+.badge {
+  font-size: 0.63rem;
+  font-weight: 700;
+  border-radius: 6px;
+  padding: 2px 7px;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+.badgeWajib   { background: var(--danger-dim);  color: var(--danger);  border: 1px solid rgba(239,68,68,0.25); }
+.badgeOpsional{ background: var(--warning-dim); color: var(--warning); border: 1px solid rgba(245,158,11,0.2); }
+.badgeBeli    { background: var(--info);         color: #0c1a28; }
+.badgePunya   { background: var(--success-dim); color: var(--success); border: 1px solid rgba(34,197,94,0.2); }
+
+/* Actions */
+.actions { display: flex; gap: 4px; flex-shrink: 0; margin-top: 1px; }
+.btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card-2);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 13px;
+  transition: color 0.2s, border-color 0.2s, transform 0.15s;
+}
+.btn:active { transform: scale(0.85); }
+.edit:hover { color: var(--accent); border-color: var(--accent); }
+.del:hover  { color: var(--danger); border-color: var(--danger); }

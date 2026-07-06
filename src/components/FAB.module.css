@@ -1,0 +1,35 @@
+.fab {
+  position: fixed;
+  bottom: 100px;
+  right: calc(50% - 240px + 16px);
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, var(--accent), #a78bfa);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 90;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.fab:active {
+  transform: scale(0.9);
+  box-shadow: 0 4px 12px rgba(139, 92, 246, 0.3);
+}
+
+.icon {
+  font-size: 24px;
+  font-weight: 300;
+  line-height: 1;
+  margin-top: -1px;
+}
+
+@media (max-width: 480px) {
+  .fab {
+    right: 16px;
+  }
+}

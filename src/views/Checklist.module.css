@@ -1,0 +1,136 @@
+/* ── Search ─────────────────────────────────── */
+.searchWrap {
+  position: relative;
+  margin-bottom: 12px;
+}
+.searchIcon {
+  position: absolute;
+  left: 12px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 15px;
+  pointer-events: none;
+}
+.searchInput {
+  width: 100%;
+  padding: 11px 36px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.searchInput:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--accent-dim);
+}
+.searchInput::placeholder { color: var(--text-muted); }
+.searchClear {
+  position: absolute;
+  right: 10px; top: 50%;
+  transform: translateY(-50%);
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-muted);
+  font-size: 11px;
+  padding: 2px 6px;
+  cursor: pointer;
+  line-height: 1.4;
+}
+
+/* ── Filter chips ───────────────────────────── */
+.filterRow {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.filterRow::-webkit-scrollbar { display: none; }
+.chip {
+  flex-shrink: 0;
+  padding: 6px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.chip:active { transform: scale(0.94); }
+.chipActive {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(108, 99, 255, 0.35);
+}
+
+.resultCount {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 10px;
+  padding-left: 2px;
+}
+
+/* ── Category group ─────────────────────────── */
+.catGroup { margin-bottom: 16px; }
+
+.catHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 11px 14px;
+  background: var(--bg-card-2);
+  border: 1px solid var(--border);
+  border-radius: 14px 14px 0 0;
+  cursor: pointer;
+  transition: background 0.2s;
+  text-align: left;
+}
+.catHeader:hover { background: var(--accent-dim); }
+
+/* When collapsed, round all corners */
+.catGroup:has(.catHeader[aria-expanded="false"]) .catHeader {
+  border-radius: 14px;
+}
+
+.catLeft { display: flex; align-items: center; gap: 8px; }
+.catEmoji { font-size: 1.1rem; }
+.catName  { font-size: 0.9rem; font-weight: 700; color: var(--text-primary); }
+.catDone  { font-size: 0.7rem; color: var(--success); font-weight: 700; }
+
+.catRight { display: flex; align-items: center; gap: 8px; }
+.catCount {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  background: var(--border);
+  border-radius: 99px;
+  padding: 2px 8px;
+  font-weight: 600;
+}
+.chevron { font-size: 0.8rem; color: var(--text-muted); transition: transform 0.25s; }
+.chevronCollapsed { transform: rotate(-90deg); }
+
+.catItems {
+  border: 1px solid var(--border);
+  border-top: none;
+  border-radius: 0 0 14px 14px;
+  overflow: hidden;
+}
+
+/* ── Empty state ───────────────────────────── */
+.emptyState { text-align: center; padding: 48px 20px; }
+.emptyIcon  { font-size: 3rem; margin-bottom: 12px; opacity: 0.6; }
+.emptyTitle { font-size: 1rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 6px; }
+.emptyDesc  { font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; }
